@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b4f8a">
+<meta name="description" content="สร้าง Context Diagram, DFD, ER และ Flowchart จากไอเดียหรือภาพร่าง">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<!-- เพิ่มไปหน้าจอโฮมบน iPad / iPhone -->
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ไดอะแกรม">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>สตูดิโอไดอะแกรม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Sarabun:wght@400;700&family=Kanit:wght@400;500&family=Prompt:wght@400;600&family=Noto+Sans+Thai:wght@400;700&family=Mitr:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="1" y="9" width="9" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="22" cy="15" r="6.5" fill="none" stroke="#0b4f8a" stroke-width="2.4"/><path d="M10 15h5" stroke="currentColor" stroke-width="2"/><path d="M13 12.5l2.5 2.5-2.5 2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <h1>สตูดิโอไดอะแกรม</h1>
+    </div>
+    <p class="sub">พิมพ์ไอเดียหรือแนบภาพร่าง ระบบจะถามให้ครบตามหลักของไดอะแกรมแต่ละแบบก่อนวาด แล้วปรับแต่งต่อได้ทุกส่วน</p>
+    <span id="aiState" class="pill">กำลังเชื่อมต่อ AI…</span>
+  </header>
+  <aside class="wiz" id="wiz"></aside>
+  <main class="stage">
+    <div class="tabs" id="tabs"></div>
+    <div class="tools" id="tools"></div>
+    <div class="canvas" id="wrap">
+      <svg id="cv" xmlns="http://www.w3.org/2000/svg"><g id="root"></g></svg>
+      <div class="hint" id="hint"></div>
+      <div class="busy" id="busy" hidden><div><span class="spin"></span><span id="busyT">กำลังวาด…</span></div></div>
+    </div>
+  </main>
+  <aside class="insp">
+    <div class="seg" id="itabs"><button data-t="style" class="on">ปรับแต่ง</button><button data-t="check">ตรวจตามหลัก + สั่งแก้</button></div>
+    <div id="insp"></div>
+  </aside>
+</div>
+<div id="toast" role="status"></div>
+<input type="file" id="jsonIn" accept=".json,application/json" hidden>
+<input type="file" id="fileIn" multiple hidden>
+<script src="ai-client.js"></script>
+<script src="app.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>
