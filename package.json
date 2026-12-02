@@ -1,0 +1,15 @@
+{
+  "name": "diagram-studio",
+  "version": "1.0.0",
+  "description": "สตูดิโอไดอะแกรม: สร้าง Context Diagram, DFD, ER และ Flowchart จากไอเดียหรือภาพร่าง",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0"
+  }
+}
