@@ -1,6 +1,6 @@
 // Service worker: เก็บไฟล์หน้าเว็บไว้ในเครื่อง ให้เปิดแอปจากหน้าจอโฮมได้แม้ไม่มีเน็ต
 // (ฟีเจอร์ AI ยังต้องใช้อินเทอร์เน็ต) เมื่อแก้ไฟล์ใน public/ ให้เปลี่ยนเลขเวอร์ชันด้านล่าง
-const CACHE = 'diagram-studio-v4';
+const CACHE = 'diagram-studio-v5';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'ai-client.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'vendor/anthropic-sdk.mjs'];
 

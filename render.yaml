@@ -1,0 +1,11 @@
+# ตั้งค่าสำหรับ Render (Blueprint): เลือก New > Blueprint แล้วชี้มาที่ repository นี้
+services:
+  - type: web
+    name: diagram-studio
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false

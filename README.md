@@ -1,6 +1,6 @@
 # สตูดิโอไดอะแกรม (Diagram Studio)
 
-เว็บแอพสำหรับสร้าง **Context Diagram, DFD Level 0/1, ER Diagram (Crow's Foot / Chen) และ Flowchart**
+เว็บแอพสำหรับสร้าง **Context Diagram, DFD Level 0/1, ER Diagram (Crow's Foot / Chen), Flowchart และ Sequence Diagram**
 จากไอเดียที่พิมพ์ ไฟล์ข้อความ หรือภาพร่าง ระบบจะถามคำถามตามหลักของไดอะแกรมแต่ละแบบก่อนวาด
 แล้วให้ปรับแต่งสี ฟอนต์ ขนาดตัวอักษร รูปแบบเส้น และอื่นๆ ได้เอง
 
@@ -9,13 +9,14 @@
 - เลือกได้ว่าจะรวมเส้นทิศเดียวกันเป็นเส้นเดียว หรือแยกเส้นละรายการแบบในตำรา
 - DFD เลือกได้ระหว่าง "ระบบจัดให้" กับ "แถวละกระบวนการ (แบบตำรา)"
 - ตรวจหลักการตั้งชื่อ (เส้นข้อมูลเป็นคำนาม กระบวนการขึ้นต้นด้วยคำกริยา) และแก้ให้อัตโนมัติ
+- Sequence Diagram เขียนตามรูปแบบ **Mermaid** แก้โค้ดได้สด เปิด/ส่งออกไฟล์ `.mmd` และคัดลอกโค้ดไปใช้ใน mermaid.live, GitHub, Notion ได้
 - Flowchart ใช้สัญลักษณ์มาตรฐาน (เริ่มต้น/สิ้นสุด, รับ/แสดงผล, ปฏิบัติงาน, ตัดสินใจ, จุดเชื่อมต่อ, เอกสาร)
 - ส่งออกเป็น PNG, SVG และไฟล์โปรเจกต์ .json (เปิดกลับมาแก้ต่อได้)
 - งานทั้งหมดบันทึกในเบราว์เซอร์อัตโนมัติ
 - เพิ่มไปไว้หน้าจอโฮมของ iPad / iPhone / Android ได้ เปิดเต็มจอเหมือนแอป และเปิดได้แม้ไม่มีเน็ต (ยกเว้นฟีเจอร์ AI)
 
-> **ใช้ iPad และไม่มี GitHub?** ข้ามไปหัวข้อ **"นำขึ้นเว็บจริงด้วย Netlify จาก iPad"** ได้เลย
-> ใช้แค่ไฟล์ `netlify-drop.zip` กับ Safari ไม่ต้องติดตั้ง Node.js
+> **วิธีแนะนำ:** นำขึ้นเว็บด้วย **GitHub + Render** (หัวข้อ "นำขึ้นเว็บจริงด้วย GitHub + Render") ทุกคนที่เปิดเว็บใช้ AI ได้ทันทีโดยไม่ต้องใส่ key
+> ถ้าไม่มี GitHub ใช้ **Netlify Drop** จาก iPad ได้ (ผู้ใช้แต่ละคนใส่ API key ของตัวเองในแอป)
 
 ---
 
@@ -34,7 +35,8 @@ diagram-studio/
 │   └── vendor/          ไลบรารี Claude (สำหรับโหมดใส่ API key ในแอป)
 ├── netlify/functions/ai.mjs  ฟังก์ชัน AI ฝั่งเซิร์ฟเวอร์สำหรับ Netlify (ทางเลือกขั้นสูง)
 ├── netlify.toml         ตั้งค่า Netlify
-├── server.js            เซิร์ฟเวอร์ Node.js สำหรับรันบนคอมพิวเตอร์: เสิร์ฟหน้าเว็บ + ส่งคำขอ AI ไปที่ Claude
+├── render.yaml          ตั้งค่า Render (Blueprint)
+├── server.js            เซิร์ฟเวอร์ Node.js: เสิร์ฟหน้าเว็บ + ส่งคำขอ AI ไปที่ Google Gemini (ฟรี)
 ├── package.json         รายการแพ็กเกจและคำสั่งรัน
 ├── .env.example         ตัวอย่างการตั้งค่า (คัดลอกเป็น .env)
 └── README.md            ไฟล์นี้
@@ -42,7 +44,7 @@ diagram-studio/
 
 AI ใช้ได้ 2 แบบ (แอปเลือกให้เอง)
 - **ใส่ API key ในแอป**: แตะป้ายมุมขวาบนแล้ววาง key ใช้ได้กับ Netlify Drop และโฮสต์ไฟล์ทั่วไป key อยู่ในอุปกรณ์นั้นเท่านั้น
-- **key อยู่ที่เซิร์ฟเวอร์**: ถ้ารันด้วย `server.js` หรือฟังก์ชัน Netlify และตั้ง `ANTHROPIC_API_KEY` ไว้ ผู้ใช้ไม่ต้องใส่อะไร
+- **key อยู่ที่เซิร์ฟเวอร์**: ถ้ารันด้วย `server.js` และตั้ง `GEMINI_API_KEY` ไว้ ผู้ใช้ไม่ต้องใส่อะไร (ฟังก์ชัน Netlify ยังใช้ `ANTHROPIC_API_KEY` ของ Claude)
 ห้ามเขียน API key ลงในไฟล์ใดๆ ในโฟลเดอร์ `public/` เพราะใครเปิดเว็บก็ดูได้
 
 ---
@@ -51,8 +53,8 @@ AI ใช้ได้ 2 แบบ (แอปเลือกให้เอง)
 
 1. **Node.js เวอร์ชัน 18 ขึ้นไป** ดาวน์โหลดที่ https://nodejs.org (เลือกรุ่น LTS)
    ตรวจว่าติดตั้งแล้วด้วยคำสั่ง `node -v`
-2. **API key ของ Claude** (ถ้าต้องการใช้ฟีเจอร์ AI) สมัครและสร้าง key ที่ https://platform.claude.com/
-   การเรียก AI มีค่าใช้จ่ายตามจำนวนที่ใช้ ถ้าไม่ใส่ key แอปยังใช้วาดเองได้ครบทุกอย่าง ยกเว้นฟีเจอร์ AI
+2. **API key ของ Google Gemini** (ถ้าต้องการใช้ฟีเจอร์ AI) ขอฟรีที่ https://aistudio.google.com/apikey
+   แบบฟรีมีโควตาต่อนาทีและต่อวัน ถ้าไม่ใส่ key แอปยังใช้วาดเองได้ครบทุกอย่าง ยกเว้นฟีเจอร์ AI
 
 ---
 
@@ -77,7 +79,7 @@ copy .env.example .env
 เปิดไฟล์ `.env` ด้วยโปรแกรมแก้ไขข้อความ แล้วใส่ key หลังเครื่องหมาย `=`
 
 ```
-ANTHROPIC_API_KEY=sk-ant-xxxxxxxx
+GEMINI_API_KEY=AIzaxxxxxxxx
 ```
 
 รันแอป
@@ -95,14 +97,63 @@ npm start
 
 | ค่า | ความหมาย | ค่าเริ่มต้น |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | API key ของ Claude | (ว่าง = ปิด AI) |
+| `GEMINI_API_KEY` | API key ของ Google Gemini (ฟรี ขอที่ https://aistudio.google.com/apikey) | (ว่าง = ปิด AI) |
 | `PORT` | พอร์ตของเว็บ | `3000` |
-| `CLAUDE_MODEL` | โมเดลที่ใช้ ถ้าอยากประหยัดลองเปลี่ยนเป็น `claude-sonnet-5-5` | `claude-opus-5-5` |
-| `CLAUDE_EFFORT` | ความละเอียดในการคิด `low` / `medium` / `high` (สูง = ละเอียดขึ้นแต่ช้าและแพงขึ้น) | `medium` |
+| `GEMINI_MODEL` | (ไม่บังคับ) โมเดลที่ลองก่อน ถ้าใช้ไม่ได้หรือโควตาฟรีหมด จะลอง `gemini-flash-latest` และ `gemini-2.5-flash-lite` ต่อให้เอง | `gemini-2.5-flash` |
 
 ---
 
-## นำขึ้นเว็บจริงด้วย Netlify จาก iPad (ไม่ต้องมี GitHub)
+## นำขึ้นเว็บจริงด้วย GitHub + Render (แนะนำ)
+
+วิธีนี้เก็บ API key ไว้ที่เซิร์ฟเวอร์ ทุกคนที่เปิดเว็บใช้ AI ได้เลยโดยไม่ต้องใส่ key ทำบน iPad ได้ทั้งหมดผ่าน Safari
+
+### 1. เอาโค้ดขึ้น GitHub
+
+1. สมัครบัญชีฟรีที่ https://github.com/signup
+2. กด **+** มุมขวาบน > **New repository** ตั้งชื่อ เช่น `diagram-studio` เลือก **Private** หรือ Public ก็ได้ แล้วกด **Create repository**
+3. ในหน้า repository ที่สร้าง แตะลิงก์ **uploading an existing file**
+4. แตกไฟล์ `diagram-studio.zip` ในแอปไฟล์ก่อน แล้วเลือก **ทุกไฟล์และโฟลเดอร์ข้างในโฟลเดอร์ `diagram-studio`** อัปโหลด
+   (ต้องเห็น `package.json`, `server.js`, โฟลเดอร์ `public` อยู่ชั้นแรกของ repository ไม่ใช่อยู่ในโฟลเดอร์ซ้อน)
+   ถ้า Safari อัปโหลดโฟลเดอร์ไม่ได้ ให้อัปโหลดไฟล์ชั้นแรกก่อน แล้วเข้าไปในโฟลเดอร์ `public` บน GitHub (Add file > Upload files) อัปโหลดไฟล์ในโฟลเดอร์นั้นต่อ
+   ทำแบบเดียวกันกับ `public/icons` และ `public/vendor` (โฟลเดอร์ `netlify` ไม่ต้องอัปโหลดก็ได้ ใช้เฉพาะ Netlify)
+5. กด **Commit changes**
+6. ห้ามอัปโหลดไฟล์ `.env` ที่มี key ขึ้น GitHub (ใน zip ไม่มีไฟล์นี้อยู่แล้ว)
+
+### 2. สร้างเว็บบน Render
+
+1. สมัครที่ https://render.com ด้วยปุ่ม **GitHub** (เชื่อมบัญชี GitHub ให้เลย)
+2. กด **New > Web Service** แล้วเลือก repository `diagram-studio`
+   (ถ้าไม่เห็น repository ให้กด Configure account แล้วอนุญาตให้ Render เข้าถึง repository นั้น)
+3. ตั้งค่า
+   - Language / Runtime: **Node**
+   - Build Command: `npm install`
+   - Start Command: `npm start`
+   - Instance Type: **Free**
+4. ที่หัวข้อ **Environment Variables** กด Add แล้วใส่
+   - Key: `GEMINI_API_KEY`  Value: API key ของ Gemini (ฟรี ดูวิธีขอในหัวข้อ "ขอ key Gemini ฟรี" ด้านล่าง)
+5. กด **Deploy Web Service** รอ 2–3 นาที จะได้ลิงก์ เช่น `https://diagram-studio.onrender.com`
+6. เปิดลิงก์ ป้ายมุมขวาบนจะขึ้นว่า "AI พร้อมใช้งาน" แปลว่าใช้ key ฝั่งเซิร์ฟเวอร์แล้ว
+
+ทางลัด: ใน repository มีไฟล์ `render.yaml` แล้ว เลือก **New > Blueprint** แทนข้อ 2–3 ได้ Render จะตั้งค่าให้ แล้วถามแค่ `GEMINI_API_KEY`
+
+### ขอ key Gemini ฟรี (ทำบน iPad ได้)
+
+1. เปิด Safari ไปที่ https://aistudio.google.com/apikey แล้วล็อกอินด้วยบัญชี Google (Gmail)
+2. ครั้งแรกจะมีหน้าข้อตกลง ติ๊กยอมรับแล้วกด Continue
+3. กด **Create API key** (ถ้าถามโปรเจกต์ ให้เลือกโปรเจกต์ที่มีให้ หรือกดสร้างใหม่)
+4. กด **Copy** เพื่อคัดลอก key (ขึ้นต้นด้วย `AIza...`) ไม่ต้องผูกบัตรเครดิต
+5. เก็บ key เป็นความลับ ถ้าหลุดให้ลบแล้วสร้างใหม่ในหน้าเดียวกัน
+
+### ข้อควรรู้เรื่อง Render แบบฟรี
+
+- เว็บจะ "หลับ" เมื่อไม่มีคนใช้ประมาณ 15 นาที เปิดครั้งแรกหลังจากนั้นจะช้าประมาณ 1 นาที แล้วจะเร็วตามปกติ
+- ทุกคนที่เปิดเว็บใช้ AI ด้วย key ของคุณ Gemini แบบฟรีมีโควตาต่อนาทีและต่อวัน ถ้าใช้ถี่เกินจะขึ้นว่า "ใช้งานถี่เกินไป" รอสักครู่แล้วลองใหม่
+- อัปเดตเว็บ: อัปโหลดไฟล์ที่แก้ทับใน GitHub (Add file > Upload files) แล้ว Render จะ deploy ใหม่ให้อัตโนมัติ
+  อย่าลืมเปลี่ยนเลขเวอร์ชันใน `public/sw.js` ด้วย เพื่อให้แอปบนหน้าจอโฮมโหลดของใหม่
+
+---
+
+## ทางเลือก: นำขึ้นเว็บด้วย Netlify Drop จาก iPad (ไม่ต้องมี GitHub)
 
 ใช้ **Netlify Drop** คือลากไฟล์ไปวางบนหน้าเว็บของ Netlify แล้วได้ลิงก์เว็บทันที ฟรี ไม่ต้องติดตั้งโปรแกรม
 
@@ -163,13 +214,24 @@ npx netlify-cli deploy --prod
 
 ### (ทางเลือก) โฮสต์อื่นที่รัน Node.js
 
-Render, Railway หรือ VPS: ติดตั้งด้วย `npm install` รันด้วย `npm start` แล้วตั้ง `ANTHROPIC_API_KEY` ใน Environment Variables ของโฮสต์
+Railway, Fly.io หรือ VPS: ติดตั้งด้วย `npm install` รันด้วย `npm start` แล้วตั้ง `GEMINI_API_KEY` ใน Environment Variables ของโฮสต์
+
+---
+
+## Sequence Diagram (รูปแบบ Mermaid)
+
+- สร้างได้ 3 ทาง: ให้ AI สร้างจากไอเดีย (เลือก Sequence Diagram ทางซ้าย), เริ่มจากหน้าว่างแล้วกดปุ่ม + ด้านบน, หรือวางโค้ด Mermaid ในช่อง **โค้ด Mermaid** ทางขวา
+- คลิกผู้ร่วม ข้อความ Note หรือกรอบในภาพเพื่อแก้ไข ย้ายลำดับ หรือลบ โค้ดจะเปลี่ยนตาม และแก้โค้ดตรงๆ ภาพก็เปลี่ยนตามทันที
+- รองรับ `actor`, `participant` (ชื่อหรือรหัสที่มีคำว่า ฐานข้อมูล/DB จะแสดงเป็นทรงกระบอก), ลูกศร `->>` `-->>` `-)` `--)` `->` `-->` `-x` `--x` `<<->>`,
+  ช่วงทำงาน `+` `-` และ `activate`/`deactivate`, `Note left of/right of/over`, กรอบ `loop` `alt/else` `opt` `par/and` `critical/option` `break` `rect`, `box`, `autonumber`, `title`
+- ส่งออก > **โค้ด Mermaid (.mmd)** หรือ **คัดลอกโค้ด Mermaid** เพื่อนำไปใช้ที่ https://mermaid.live หรือใส่ใน GitHub/Notion
+- ส่งออก > **เปิดไฟล์ .json / .mmd** เปิดไฟล์ Mermaid ที่มีอยู่แล้วมาแก้ต่อได้
 
 ---
 
 ## เพิ่มแอปไปไว้หน้าจอโฮม
 
-ต้องนำแอปขึ้นเว็บจริงก่อน (ดูหัวข้อ "นำขึ้นเว็บจริงด้วย Netlify") เพื่อให้ได้ลิงก์ที่ขึ้นต้นด้วย `https://`
+ต้องนำแอปขึ้นเว็บจริงก่อน (ดูหัวข้อ "นำขึ้นเว็บจริงด้วย GitHub + Render") เพื่อให้ได้ลิงก์ที่ขึ้นต้นด้วย `https://`
 ลิงก์ `localhost` เปิดได้เฉพาะบนเครื่องที่รันเซิร์ฟเวอร์ iPad หรือมือถือจะเปิดไม่ได้
 
 ### iPad / iPhone (Safari)
@@ -209,7 +271,7 @@ Render, Railway หรือ VPS: ติดตั้งด้วย `npm install
 
 | อาการ | วิธีแก้ |
 |---|---|
-| ป้ายขึ้นว่า "แตะที่นี่เพื่อใส่ API key" | แตะป้ายแล้ววาง key หรือถ้ารัน `server.js` ให้ใส่ `ANTHROPIC_API_KEY` ใน `.env` แล้วรีสตาร์ท |
+| ป้ายขึ้นว่า "แตะที่นี่เพื่อใส่ API key" | แตะป้ายแล้ววาง key หรือถ้ารัน `server.js` ให้ใส่ `GEMINI_API_KEY` ใน `.env` (หรือใน Environment ของ Render) แล้วรีสตาร์ท |
 | ขึ้นว่า "API key ไม่ถูกต้อง" | สร้าง key ใหม่ที่ platform.claude.com แล้วแตะป้าย AI เพื่อใส่ใหม่ |
 | Netlify Drop แล้วเปิดเว็บขึ้น "Page not found" | แตกไฟล์ zip ก่อน แล้วลากโฟลเดอร์ที่มี `index.html` อยู่ชั้นแรกไปวาง |
 | `npm` หรือ `node` ไม่รู้จักคำสั่ง | ติดตั้ง Node.js แล้วปิดเปิด Terminal ใหม่ |

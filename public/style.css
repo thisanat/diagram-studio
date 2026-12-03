@@ -127,7 +127,6 @@ html,body{height:auto}
 .top .sub{display:none}
 .stage{height:62svh;min-height:380px}
 }
-
 /* เปิดจากหน้าจอโฮม (โหมดแอป): เว้นที่ให้แถบสถานะและรอยบากของจอ */
 @media (display-mode:standalone){.top{padding-top:max(10px,env(safe-area-inset-top,0px))}.insp,.wiz{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}}
 #aiState{cursor:pointer}
