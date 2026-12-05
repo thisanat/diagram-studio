@@ -127,14 +127,20 @@ async function callGemini(model, body, signal) {
 }
 
 // ลองทีละโมเดล: ระบบไม่ว่าง (503) ลองซ้ำ 1 ครั้ง, โควตาหมด/ไม่พบโมเดล ข้ามไปโมเดลถัดไป
+// จำโมเดลที่ใช้ได้ล่าสุดไว้ลองก่อน และพักโมเดลที่โควตาหมด/ใช้ไม่ได้ไว้ 30 นาที จะได้ตอบเร็วขึ้น
+let goodModel = null;
+const benched = new Map();
 async function askGemini(body, signal) {
-  const models = await getModels();
+  const all = await getModels(), now = Date.now();
+  const ok = all.filter((m) => !(benched.get(m) > now)), rest = all.filter((m) => benched.get(m) > now);
+  const models = [...new Set([goodModel, ...ok, ...rest].filter((m) => m && all.includes(m)))];
   let last = { status: 502, message: 'no model' };
   for (const model of models) {
     for (let attempt = 0; attempt < 2; attempt++) {
       const r = await callGemini(model, body, signal);
       if (r.refused || r.text !== undefined) {
         if (r.text !== undefined && !r.text.trim()) { last = { empty: true, status: 200 }; break; }
+        goodModel = model; benched.delete(model);
         return { ...r, model };
       }
       last = r;
@@ -145,6 +151,7 @@ async function askGemini(body, signal) {
         body = { ...body, generationConfig: { ...body.generationConfig } }; delete body.generationConfig.maxOutputTokens; continue;
       }
       if ((r.status === 503 || r.status === 500 || r.network) && attempt === 0) { await wait(1500); continue; }
+      if (r.status === 429 || r.status === 404 || r.status === 400) { benched.set(model, Date.now() + 30 * 60e3); if (goodModel === model) goodModel = null; }
       break;
     }
   }
